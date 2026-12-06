@@ -45,7 +45,7 @@ kod incelemesiyle ilişkilendirilir. Eşli çalışmada üyelerin rolleri açık
 | Ad soyad | Öğrenci numarası | GitHub kullanıcı adı | Somut katkı | Commit bağlantısı |
 |---|---|---|---|---|
 | [Üye 1] | [Numara] | [Hesap] | [Örn. kendi S1 testleri ve ilgili kod; gerçek katkınızla değiştiriniz.] | [Gerçek bağlantı] |
-| [Üye 2] | [Numara] | [Hesap] | [Gerçek katkı] | [Gerçek bağlantı] |
+| Yıldız AY | 230229078 | [Yildizayy](https://github.com/Yildizayy) | S1 GREEN: Başlangıç ekranı uygulandı (`students/views.py`, `search.html`: başlık, GET formu, `student-no` girişi, `search-button`, `Öğrenci numarası giriniz.` mesajı); S1'in 4 testi geçti. S2 RED: `20260001` → Ada Deniz için birim (`test_s2_find_student_returns_matching_record`), görünüm (`test_s2_valid_search_shows_student_card`) ve Selenium (`test_s2_valid_search_displays_student_card`) testleri yazıldı; 3 test beklendiği gibi başarısız oldu. | [S1 GREEN](https://github.com/ikrademir/Django-TDD-Ogrenci-Sorgulama/commit/a66de7e357e5e2e8488a14d3f8a862899e34c456), [S2 RED](https://github.com/ikrademir/Django-TDD-Ogrenci-Sorgulama/commit/4cae9a76e388c3c0434694e2fb9e1ea650a25eca) |
 | [Üye 3] | [Numara] | [Hesap] | [Gerçek katkı] | [Gerçek bağlantı] |
 | [Üye 4] | [Numara] | [Hesap] | [Gerçek katkı] | [Gerçek bağlantı] |
 | [Varsa üye 5] | [Numara] | [Hesap] | [Gerçek katkı] | [Gerçek bağlantı] |
