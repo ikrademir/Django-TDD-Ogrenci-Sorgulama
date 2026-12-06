@@ -28,3 +28,16 @@ def test_s1_initial_message_and_no_result_card(client):
     assert 'id="search-message"' in html
     assert "Öğrenci numarası giriniz." in html
     assert 'id="student-result"' not in html
+
+
+def test_s2_valid_search_shows_student_card(client):
+    response = client.get("/", {"student_no": "20260001"})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert "Öğrenci bulundu." in html
+    assert 'id="student-result"' in html
+    assert 'id="result-student-no"' in html
+    assert 'id="result-full-name"' in html
+    assert "20260001" in html
+    assert "Ada Deniz" in html
