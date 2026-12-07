@@ -41,3 +41,13 @@ def test_s2_valid_search_shows_student_card(client):
     assert 'id="result-full-name"' in html
     assert "20260001" in html
     assert "Ada Deniz" in html
+
+
+def test_s3_valid_search_shows_second_student(client):
+    response = client.get("/", {"student_no": "20260002"})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert "Öğrenci bulundu." in html
+    assert "20260002" in html
+    assert "Ege Kaya" in html
