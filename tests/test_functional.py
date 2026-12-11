@@ -86,3 +86,25 @@ class StudentSearchFunctionalTests(unittest.TestCase):
 
         search_message = self.browser.find_element(By.ID, "search-message")
         self.assertEqual(search_message.text.strip(), "Öğrenci bulundu.")
+
+    def test_s4_unknown_search_displays_not_found_without_result_card(self):
+        self.browser.get(f"{self.base_url}/")
+
+        student_input = self.wait.until(
+            EC.presence_of_element_located((By.ID, "student-no"))
+        )
+        student_input.send_keys("99999999")
+        self.browser.find_element(By.ID, "search-button").click()
+
+        self.wait.until(
+            EC.text_to_be_present_in_element(
+                (By.ID, "search-message"),
+                "Öğrenci bulunamadı.",
+            )
+        )
+        search_message = self.browser.find_element(By.ID, "search-message")
+        self.assertEqual(search_message.text.strip(), "Öğrenci bulunamadı.")
+        self.assertEqual(
+            self.browser.find_elements(By.ID, "student-result"),
+            [],
+        )
