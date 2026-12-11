@@ -30,3 +30,19 @@ def test_s6_empty_student_no_returns_none():
     result = find_student(STUDENTS, "")
 
     assert result is None
+
+def test_s8_source_list_unchanged_and_repeated_queries_consistent():
+    snapshot = [dict(student) for student in STUDENTS]
+
+    first_result = find_student(STUDENTS, "02026004")
+    second_result = find_student(STUDENTS, "02026004")
+
+    assert first_result == {"student_no": "02026004", "full_name": "Oğuz Eren"}
+    assert second_result == first_result
+    assert STUDENTS == snapshot
+    assert [s["student_no"] for s in STUDENTS] == [
+        "20260001",
+        "20260002",
+        "20260003",
+        "02026004",
+    ]
