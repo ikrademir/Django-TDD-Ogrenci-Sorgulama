@@ -51,3 +51,21 @@ def test_s3_valid_search_shows_second_student(client):
     assert "Öğrenci bulundu." in html
     assert "20260002" in html
     assert "Ege Kaya" in html
+
+
+def test_s4_unknown_search_shows_not_found_without_result_card(client):
+    response = client.get("/", {"student_no": "99999999"})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert "Öğrenci bulunamadı." in html
+    assert 'id="student-result"' not in html
+
+
+def test_s6_empty_search_shows_prompt_without_result_card(client):
+    response = client.get("/", {"student_no": ""})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert "Öğrenci numarası giriniz." in html
+    assert 'id="student-result"' not in html

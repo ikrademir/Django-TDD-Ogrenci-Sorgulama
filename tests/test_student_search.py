@@ -14,6 +14,19 @@ def test_s3_find_student_returns_second_record():
     assert result["student_no"] == "20260002"
     assert result["full_name"] == "Ege Kaya"
 
+
+def test_s4_unknown_student_returns_none():
+    result = find_student(STUDENTS, "99999999")
+
+    assert result is None
+
+
 def test_s5_partial_match_returns_none():
     result = find_student(STUDENTS, "2026")
+    assert result is None
+
+
+def test_s6_empty_student_no_returns_none():
+    result = find_student(STUDENTS, "")
+
     assert result is None
