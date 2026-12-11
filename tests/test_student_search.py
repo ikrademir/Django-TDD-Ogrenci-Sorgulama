@@ -46,3 +46,10 @@ def test_s8_source_list_unchanged_and_repeated_queries_consistent():
         "20260003",
         "02026004",
     ]
+
+def test_e1_trims_surrounding_whitespace_and_handles_whitespace_only():
+    assert find_student(STUDENTS, "  20260001  ") == {
+        "student_no": "20260001",
+        "full_name": "Ada Deniz",
+    }
+    assert find_student(STUDENTS, "   ") is None
